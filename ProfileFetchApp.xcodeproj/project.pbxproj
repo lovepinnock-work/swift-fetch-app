@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3169136F2F15F818008DA51B /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3169136E2F15F818008DA51B /* UIKit.framework */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		316913552F15F7F5008DA51B /* ProfileFetchApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProfileFetchApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3169136E2F15F818008DA51B /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -36,6 +41,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3169136F2F15F818008DA51B /* UIKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -46,6 +52,7 @@
 			isa = PBXGroup;
 			children = (
 				316913572F15F7F5008DA51B /* ProfileFetchApp */,
+				3169136D2F15F818008DA51B /* Frameworks */,
 				316913562F15F7F5008DA51B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -56,6 +63,14 @@
 				316913552F15F7F5008DA51B /* ProfileFetchApp.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		3169136D2F15F818008DA51B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3169136E2F15F818008DA51B /* UIKit.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

@@ -39,6 +39,7 @@ This project reinforced my Swift fundamentals, emphasized the importance of adop
 ###In Progress
 - [ ] Unit tests using XCTest
 - [ ] Improve networking with deduplication
+- [ ] Modernize UI design
 - [ ] Refactor for improved code organization and modularity
 
 ###Planned

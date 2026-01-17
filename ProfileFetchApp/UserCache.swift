@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import CryptoKit
 
 protocol UserCacheProtocol {
     func getUser() -> User?

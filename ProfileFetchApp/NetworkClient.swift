@@ -13,6 +13,9 @@ protocol NetworkClientProtocol { //Define a protocol to abstract networking away
 
 final class NetworkClient: NetworkClientProtocol {
     func get(url: URL, completion: @escaping (Result<Data, NetworkError>) -> Void ) {
+        //Simulate a random transient failure ~40% of the time
+        if Double.random(in: 0...1) < 0.40 { completion(.failure(.serverError(statusCode: 429))) }
+        
         DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
             let json = """
                 {"id": 1, "name": Lo Pin, "email": example@gmail.com, "phone": 1234567890

@@ -13,6 +13,7 @@ final class ProfileViewModel {
     var onLoadingChanged: ((Bool) -> Void)?
     var onUserLoaded: ((User) -> Void)?
     var onError: ((String) -> Void)?
+    var onRetry: ((Int, Int) -> Void)?
     
     init(service: UserServiceProtocol) {
         self.service = service
@@ -20,17 +21,26 @@ final class ProfileViewModel {
     
     func loadUser(forceRefresh: Bool) -> Void {
         onLoadingChanged?(true)
-        service.fetchUser(forceRefresh: forceRefresh) { [weak self] result in
-            DispatchQueue.main.async {
-                self?.onLoadingChanged?(false)
-                switch result {
-                case .success(let user):
-                    self?.onUserLoaded?(user)
-                case .failure(let error):
-                    self?.onError?(self!.map(error))
+        service.fetchUser(
+            forceRefresh: forceRefresh,
+            completion: { [weak self] result in
+                DispatchQueue.main.async {
+                    self?.onLoadingChanged?(false)
+                    switch result {
+                    case .success(let user):
+                        self?.onUserLoaded?(user)
+                    case .failure(let error):
+                        self?.onError?(self!.map(error))
+                    }
                 }
-            }
-        }
+            },
+            onRetry: { [weak self] retries, maxRetries in
+                    guard let self else { return }
+                    DispatchQueue.main.async {
+                        self.onRetry?(retries, maxRetries)
+                    }
+                }
+            )
     }
     
     private func map(_ error: NetworkError) -> String {

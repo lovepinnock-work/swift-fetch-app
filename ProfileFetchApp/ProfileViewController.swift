@@ -35,9 +35,9 @@ final class ProfileViewController: UIViewController {
             guard let self else { return }
             switch hasChanged {
             case true:
-                spinner.startAnimating()
+                self.spinner.startAnimating()
             case false:
-                spinner.stopAnimating()
+                self.spinner.stopAnimating()
             }
         }
         
@@ -54,6 +54,11 @@ final class ProfileViewController: UIViewController {
             guard let self else { return }
             self.errorLabel.textColor = .red
             self.errorLabel.text = error
+        }
+        
+        self.viewModel.onRetry = { [weak self] attempt, maxAttempt in
+            guard let self else { return }
+            self.errorLabel.text = "Retrying Attempt \(attempt) of \(maxAttempt)"
         }
         
     }
